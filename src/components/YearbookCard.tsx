@@ -124,8 +124,7 @@ export const YearbookCard = forwardRef<HTMLDivElement, YearbookCardProps>(
                   fontWeight: "900"
                 }}
               >
-                <span className="text-primary">Base</span>{" "}
-                <span className="text-foreground">Southern Africa</span>
+                <span className="text-primary">Based</span> Southern Africa
               </h3>
               <p 
                 className="text-primary mt-0.5"
@@ -248,6 +247,7 @@ export const YearbookCard = forwardRef<HTMLDivElement, YearbookCardProps>(
           style={{
             padding: "18px 24px",
             borderRadius: "0 0 20px 20px",
+            margin: "-1px -1px 0 -1px",
             background: "linear-gradient(180deg, #1e40af 0%, #1e3a8a 45%, #172554 100%)",
             boxShadow: "inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(0,0,0,0.18)",
             fontSize: "15px",

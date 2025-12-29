@@ -53,17 +53,30 @@ const Index = () => {
       // Wait 1 second to ensure everything is fully rendered
       await new Promise(resolve => setTimeout(resolve, 1000));
       
-      const dataUrl = await toPng(element, {
+      // Find the card container
+      const cardContainer = (element.closest('.animate-scale-in') || element.parentElement) as HTMLElement;
+      
+      const dataUrl = await toPng(cardContainer, {
         cacheBust: true,
-        pixelRatio: 1,
-        backgroundColor: "#ffffff",
+        pixelRatio: 2,
+        backgroundColor: "#f3f4f6",
+        width: cardContainer.offsetWidth,
+        height: element.offsetHeight + 60, // Use just card height, not full container
         style: {
           margin: '0',
-          padding: '0',
-          backgroundColor: '#ffffff'
+          padding: '30px 0 0 0',
+          backgroundColor: '#f3f4f6'
         },
         filter: (node) => {
-          // Ensure consistent rendering
+          // Filter out button elements
+          if (node.nodeType === 1) {
+            const element = node as Element;
+            // Exclude buttons and their containers
+            if (element.tagName === 'BUTTON' || 
+                element.classList?.contains('flex') && element.querySelector('button')) {
+              return false;
+            }
+          }
           return true;
         }
       });
@@ -97,7 +110,7 @@ const Index = () => {
             </div>
           </div>
           <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-3">
-            <span className="text-primary">Base</span> Southern Africa
+            <span className="text-primary">Based</span> Southern Africa
           </h1>
           <p className="text-muted-foreground text-lg max-w-md mx-auto">
             Create your official year book member card
@@ -168,7 +181,7 @@ const Index = () => {
         {/* Footer */}
         <footer className="mt-14 text-center">
           <p className="text-sm text-muted-foreground">
-            Base Southern Africa • Year One • {new Date().getFullYear()}
+            <span className="text-primary">Based</span> Southern Africa • Year One • {new Date().getFullYear()}
           </p>
         </footer>
       </div>
