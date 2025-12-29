@@ -57,14 +57,17 @@ const Index = () => {
       <div className="container mx-auto px-4 py-8 md:py-16">
         {/* Header */}
         <header className="text-center mb-10 md:mb-14 animate-fade-up">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <img src={baseLogo} alt="Base Logo" className="w-14 h-14 rounded-xl shadow-card" />
+          <div className="flex items-center justify-center gap-4 mb-5">
+            <div className="relative">
+              <div className="absolute inset-0 bg-primary/30 blur-2xl rounded-full scale-150" />
+              <img src={baseLogo} alt="Base Logo" className="relative w-16 h-16 rounded-2xl shadow-elevated" />
+            </div>
           </div>
-          <h1 className="font-display text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-3">
-            Base <span className="text-primary">Yearbook</span>
+          <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground tracking-tight mb-3">
+            <span className="text-primary">Base</span> Southern Africa
           </h1>
           <p className="text-muted-foreground text-lg max-w-md mx-auto">
-            Create your professional Base Southern Africa yearbook member card
+            Create your official yearbook member card
           </p>
         </header>
 
@@ -84,7 +87,7 @@ const Index = () => {
                   label="Wallet Address"
                   value={walletAddress}
                   onChange={setWalletAddress}
-                  placeholder="0x... (optional)"
+                  placeholder="0xAbC123...4567 (optional)"
                   icon={Wallet}
                 />
                 <PhotoUpload photo={photo} onPhotoChange={setPhoto} />
