@@ -55,12 +55,16 @@ const Index = () => {
       
       const dataUrl = await toPng(element, {
         cacheBust: true,
-        pixelRatio: 2,
+        pixelRatio: 1,
         backgroundColor: "#ffffff",
         style: {
           margin: '0',
           padding: '0',
           backgroundColor: '#ffffff'
+        },
+        filter: (node) => {
+          // Ensure consistent rendering
+          return true;
         }
       });
       
