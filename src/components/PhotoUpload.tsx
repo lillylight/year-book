@@ -1,5 +1,6 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Camera, Upload, User } from "lucide-react";
+import { PhotoCropper } from "./PhotoCropper";
 
 interface PhotoUploadProps {
   photo: string | null;
@@ -8,16 +9,30 @@ interface PhotoUploadProps {
 
 export const PhotoUpload = ({ photo, onPhotoChange }: PhotoUploadProps) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [tempImage, setTempImage] = useState<string | null>(null);
+  const [showCropper, setShowCropper] = useState(false);
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        onPhotoChange(reader.result as string);
+        setTempImage(reader.result as string);
+        setShowCropper(true);
       };
       reader.readAsDataURL(file);
     }
+  };
+
+  const handleCropComplete = (croppedImage: string) => {
+    onPhotoChange(croppedImage);
+    setShowCropper(false);
+    setTempImage(null);
+  };
+
+  const handleCropCancel = () => {
+    setShowCropper(false);
+    setTempImage(null);
   };
 
   const handleClick = () => {
@@ -71,6 +86,14 @@ export const PhotoUpload = ({ photo, onPhotoChange }: PhotoUploadProps) => {
           </>
         )}
       </button>
+      
+      {showCropper && tempImage && (
+        <PhotoCropper
+          image={tempImage}
+          onCropComplete={handleCropComplete}
+          onCancel={handleCropCancel}
+        />
+      )}
     </div>
   );
 };

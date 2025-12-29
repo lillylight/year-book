@@ -25,26 +25,55 @@ const Index = () => {
       return;
     }
     setShowCard(true);
-    toast.success("Your yearbook card is ready!");
+    toast.success("Your year book card is ready!");
   };
 
   const handleDownload = async () => {
     if (cardRef.current === null) return;
 
     try {
-      const dataUrl = await toPng(cardRef.current, {
+      const element = cardRef.current;
+      
+      // Wait for all images to fully load
+      const images = element.querySelectorAll('img');
+      await Promise.all(
+        Array.from(images).map((img) => {
+          if (img.complete) return Promise.resolve();
+          return new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+            // Force reload if needed
+            if (!img.complete) {
+              img.src = img.src;
+            }
+          });
+        })
+      );
+
+      // Wait 1 second to ensure everything is fully rendered
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      const dataUrl = await toPng(element, {
         cacheBust: true,
-        pixelRatio: 3,
+        pixelRatio: 2,
         backgroundColor: "#ffffff",
+        style: {
+          margin: '0',
+          padding: '0',
+          backgroundColor: '#ffffff'
+        }
       });
+      
       const link = document.createElement("a");
-      link.download = `${name.replace(/\s+/g, "-").toLowerCase()}-base-yearbook.png`;
+      link.download = `${name.replace(/\s+/g, "-").toLowerCase()}-base-year-book.png`;
       link.href = dataUrl;
+      document.body.appendChild(link);
       link.click();
+      document.body.removeChild(link);
       toast.success("Card downloaded successfully!");
     } catch (error) {
       console.error("Error downloading card:", error);
-      toast.error("Failed to download card");
+      toast.error("Failed to download card. Please try again.");
     }
   };
 
@@ -53,7 +82,7 @@ const Index = () => {
   };
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen" style={{ backgroundColor: "#f3f4f6" }}>
       <div className="container mx-auto px-4 py-8 md:py-16">
         {/* Header */}
         <header className="text-center mb-10 md:mb-14 animate-fade-up">
@@ -67,7 +96,7 @@ const Index = () => {
             <span className="text-primary">Base</span> Southern Africa
           </h1>
           <p className="text-muted-foreground text-lg max-w-md mx-auto">
-            Create your official yearbook member card
+            Create your official year book member card
           </p>
         </header>
 
