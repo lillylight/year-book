@@ -1,88 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Yearbook Design System - Elegant, Classic, Nostalgic */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Warm cream and ivory tones */
+    --background: 40 33% 96%;
+    --foreground: 220 30% 15%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Card with subtle warmth */
+    --card: 45 40% 98%;
+    --card-foreground: 220 30% 15%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    /* Popover */
+    --popover: 45 40% 98%;
+    --popover-foreground: 220 30% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Deep burgundy primary */
+    --primary: 350 65% 30%;
+    --primary-foreground: 45 40% 98%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Warm beige secondary */
+    --secondary: 38 35% 90%;
+    --secondary-foreground: 220 30% 15%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Muted warm gray */
+    --muted: 38 20% 88%;
+    --muted-foreground: 220 15% 45%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Gold accent */
+    --accent: 42 85% 55%;
+    --accent-foreground: 220 30% 15%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Soft coral destructive */
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 45 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* Warm borders */
+    --border: 38 25% 85%;
+    --input: 38 25% 88%;
+    --ring: 350 65% 30%;
 
     --radius: 0.5rem;
 
+    /* Custom yearbook tokens */
+    --gold: 42 85% 55%;
+    --gold-light: 42 70% 75%;
+    --burgundy: 350 65% 30%;
+    --burgundy-dark: 350 70% 22%;
+    --navy: 220 50% 25%;
+    --cream: 45 40% 98%;
+    --cream-dark: 40 30% 92%;
+    --sepia: 35 40% 85%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(42 85% 55%), hsl(38 75% 45%));
+    --gradient-burgundy: linear-gradient(135deg, hsl(350 65% 35%), hsl(350 70% 22%));
+    --gradient-cream: linear-gradient(180deg, hsl(45 40% 98%), hsl(40 33% 94%));
+
+    /* Shadows */
+    --shadow-card: 0 8px 32px -8px hsl(220 30% 15% / 0.15);
+    --shadow-elevated: 0 20px 60px -15px hsl(220 30% 15% / 0.25);
+    --shadow-glow: 0 0 40px hsl(42 85% 55% / 0.3);
+
+    /* Sidebar (keeping defaults) */
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
+    --background: 220 30% 10%;
+    --foreground: 45 40% 95%;
+    --card: 220 28% 14%;
+    --card-foreground: 45 40% 95%;
+    --popover: 220 28% 14%;
+    --popover-foreground: 45 40% 95%;
+    --primary: 42 85% 55%;
+    --primary-foreground: 220 30% 10%;
+    --secondary: 220 25% 20%;
+    --secondary-foreground: 45 40% 95%;
+    --muted: 220 25% 18%;
+    --muted-foreground: 38 15% 60%;
+    --accent: 350 65% 45%;
+    --accent-foreground: 45 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --border: 220 25% 22%;
+    --input: 220 25% 22%;
+    --ring: 42 85% 55%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -100,6 +115,110 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-serif antialiased;
+  }
+}
+
+@layer components {
+  .yearbook-frame {
+    background: var(--gradient-cream);
+    border: 3px solid hsl(var(--gold));
+    box-shadow: 
+      inset 0 0 0 1px hsl(var(--gold-light)),
+      inset 0 0 0 4px hsl(var(--cream)),
+      inset 0 0 0 5px hsl(var(--gold)),
+      var(--shadow-elevated);
+  }
+
+  .decorative-border {
+    position: relative;
+  }
+
+  .decorative-border::before,
+  .decorative-border::after {
+    content: '✦';
+    position: absolute;
+    color: hsl(var(--gold));
+    font-size: 1.5rem;
+  }
+
+  .decorative-border::before {
+    top: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .decorative-border::after {
+    bottom: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .gold-text {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .photo-frame {
+    border: 4px solid hsl(var(--gold));
+    box-shadow: 
+      inset 0 0 0 2px hsl(var(--cream)),
+      inset 0 0 0 4px hsl(var(--burgundy)),
+      0 4px 20px hsl(220 30% 15% / 0.2);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-serif {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.6s ease-out forwards;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
   }
 }
