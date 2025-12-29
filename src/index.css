@@ -1,73 +1,70 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Yearbook Design System - Elegant, Classic, Nostalgic */
+/* Base Yearbook Design System - Clean, Modern, Professional */
 
 @layer base {
   :root {
-    /* Warm cream and ivory tones */
-    --background: 40 33% 96%;
-    --foreground: 220 30% 15%;
+    /* Clean light background */
+    --background: 220 20% 97%;
+    --foreground: 220 40% 20%;
 
-    /* Card with subtle warmth */
-    --card: 45 40% 98%;
-    --card-foreground: 220 30% 15%;
+    /* Card - pure white */
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 20%;
 
     /* Popover */
-    --popover: 45 40% 98%;
-    --popover-foreground: 220 30% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 20%;
 
-    /* Deep burgundy primary */
-    --primary: 350 65% 30%;
-    --primary-foreground: 45 40% 98%;
+    /* Base blue primary */
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
 
-    /* Warm beige secondary */
-    --secondary: 38 35% 90%;
-    --secondary-foreground: 220 30% 15%;
+    /* Light blue secondary */
+    --secondary: 220 30% 96%;
+    --secondary-foreground: 220 40% 20%;
 
-    /* Muted warm gray */
-    --muted: 38 20% 88%;
-    --muted-foreground: 220 15% 45%;
+    /* Muted gray */
+    --muted: 220 15% 92%;
+    --muted-foreground: 220 15% 50%;
 
-    /* Gold accent */
-    --accent: 42 85% 55%;
-    --accent-foreground: 220 30% 15%;
+    /* Accent blue */
+    --accent: 221 83% 53%;
+    --accent-foreground: 0 0% 100%;
 
-    /* Soft coral destructive */
+    /* Destructive */
     --destructive: 0 65% 50%;
-    --destructive-foreground: 45 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    /* Warm borders */
-    --border: 38 25% 85%;
-    --input: 38 25% 88%;
-    --ring: 350 65% 30%;
+    /* Borders */
+    --border: 220 20% 90%;
+    --input: 220 20% 92%;
+    --ring: 221 83% 53%;
 
-    --radius: 0.5rem;
+    --radius: 1rem;
 
-    /* Custom yearbook tokens */
-    --gold: 42 85% 55%;
-    --gold-light: 42 70% 75%;
-    --burgundy: 350 65% 30%;
-    --burgundy-dark: 350 70% 22%;
-    --navy: 220 50% 25%;
-    --cream: 45 40% 98%;
-    --cream-dark: 40 30% 92%;
-    --sepia: 35 40% 85%;
+    /* Custom Base tokens */
+    --base-blue: 221 83% 53%;
+    --base-blue-dark: 221 83% 45%;
+    --base-blue-light: 221 70% 95%;
+    --base-navy: 220 50% 25%;
+    --base-gray: 220 15% 50%;
+    --base-light: 220 20% 98%;
 
     /* Gradients */
-    --gradient-gold: linear-gradient(135deg, hsl(42 85% 55%), hsl(38 75% 45%));
-    --gradient-burgundy: linear-gradient(135deg, hsl(350 65% 35%), hsl(350 70% 22%));
-    --gradient-cream: linear-gradient(180deg, hsl(45 40% 98%), hsl(40 33% 94%));
+    --gradient-blue: linear-gradient(135deg, hsl(221 83% 53%), hsl(221 83% 45%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(220 20% 98%));
 
     /* Shadows */
-    --shadow-card: 0 8px 32px -8px hsl(220 30% 15% / 0.15);
-    --shadow-elevated: 0 20px 60px -15px hsl(220 30% 15% / 0.25);
-    --shadow-glow: 0 0 40px hsl(42 85% 55% / 0.3);
+    --shadow-card: 0 4px 24px -4px hsl(220 40% 20% / 0.08);
+    --shadow-elevated: 0 12px 40px -12px hsl(220 40% 20% / 0.15);
+    --shadow-blue: 0 8px 32px -8px hsl(221 83% 53% / 0.3);
 
-    /* Sidebar (keeping defaults) */
+    /* Sidebar */
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -80,24 +77,24 @@
 
   .dark {
     --background: 220 30% 10%;
-    --foreground: 45 40% 95%;
+    --foreground: 220 20% 95%;
     --card: 220 28% 14%;
-    --card-foreground: 45 40% 95%;
+    --card-foreground: 220 20% 95%;
     --popover: 220 28% 14%;
-    --popover-foreground: 45 40% 95%;
-    --primary: 42 85% 55%;
-    --primary-foreground: 220 30% 10%;
+    --popover-foreground: 220 20% 95%;
+    --primary: 221 83% 60%;
+    --primary-foreground: 0 0% 100%;
     --secondary: 220 25% 20%;
-    --secondary-foreground: 45 40% 95%;
+    --secondary-foreground: 220 20% 95%;
     --muted: 220 25% 18%;
-    --muted-foreground: 38 15% 60%;
-    --accent: 350 65% 45%;
-    --accent-foreground: 45 40% 98%;
+    --muted-foreground: 220 15% 60%;
+    --accent: 221 83% 60%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
     --border: 220 25% 22%;
     --input: 220 25% 22%;
-    --ring: 42 85% 55%;
+    --ring: 221 83% 60%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -115,58 +112,76 @@
   }
 
   body {
-    @apply bg-background text-foreground font-serif antialiased;
+    @apply bg-background text-foreground font-sans antialiased;
   }
 }
 
 @layer components {
-  .yearbook-frame {
-    background: var(--gradient-cream);
-    border: 3px solid hsl(var(--gold));
-    box-shadow: 
-      inset 0 0 0 1px hsl(var(--gold-light)),
-      inset 0 0 0 4px hsl(var(--cream)),
-      inset 0 0 0 5px hsl(var(--gold)),
-      var(--shadow-elevated);
-  }
-
-  .decorative-border {
+  .yearbook-card {
+    background: hsl(var(--card));
+    border-radius: 1rem;
+    box-shadow: var(--shadow-elevated);
+    overflow: hidden;
     position: relative;
   }
 
-  .decorative-border::before,
-  .decorative-border::after {
-    content: '✦';
+  .yearbook-card::before {
+    content: '';
     position: absolute;
-    color: hsl(var(--gold));
-    font-size: 1.5rem;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, hsl(var(--base-blue) / 0.08) 1px, transparent 0);
+    background-size: 16px 16px;
+    pointer-events: none;
   }
 
-  .decorative-border::before {
-    top: -0.75rem;
-    left: 50%;
-    transform: translateX(-50%);
+  .photo-ring {
+    border: 3px solid hsl(var(--base-blue));
+    box-shadow: 0 4px 20px hsl(221 83% 53% / 0.2);
   }
 
-  .decorative-border::after {
-    bottom: -0.75rem;
-    left: 50%;
-    transform: translateX(-50%);
+  .footer-bar {
+    background: var(--gradient-blue);
+    color: hsl(var(--primary-foreground));
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Space Grotesk', sans-serif;
   }
 
-  .gold-text {
-    background: var(--gradient-gold);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .font-sans {
+    font-family: 'Inter', sans-serif;
   }
 
-  .photo-frame {
-    border: 4px solid hsl(var(--gold));
-    box-shadow: 
-      inset 0 0 0 2px hsl(var(--cream)),
-      inset 0 0 0 4px hsl(var(--burgundy)),
-      0 4px 20px hsl(220 30% 15% / 0.2);
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 

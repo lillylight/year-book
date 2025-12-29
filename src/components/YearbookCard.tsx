@@ -1,77 +1,77 @@
 import { forwardRef } from "react";
+import baseLogo from "@/assets/base-logo.png";
 
 interface YearbookCardProps {
   name: string;
+  walletAddress: string;
   photo: string | null;
   className?: string;
 }
 
 export const YearbookCard = forwardRef<HTMLDivElement, YearbookCardProps>(
-  ({ name, photo, className = "" }, ref) => {
+  ({ name, walletAddress, photo, className = "" }, ref) => {
     const currentYear = new Date().getFullYear();
+
+    const formatWalletAddress = (address: string) => {
+      if (!address) return "@0x...";
+      if (address.length <= 10) return `@${address}`;
+      return `@${address.slice(0, 6)}...${address.slice(-4)}`;
+    };
 
     return (
       <div
         ref={ref}
-        className={`yearbook-frame rounded-lg p-8 max-w-md mx-auto ${className}`}
+        className={`yearbook-card max-w-sm mx-auto ${className}`}
       >
-        {/* Decorative Header */}
-        <div className="text-center mb-6">
-          <div className="flex items-center justify-center gap-3 mb-2">
-            <span className="text-gold text-2xl">❧</span>
-            <span className="font-display text-sm tracking-[0.3em] uppercase text-burgundy">
-              Class of {currentYear}
-            </span>
-            <span className="text-gold text-2xl">❧</span>
+        {/* Card Content */}
+        <div className="relative z-10 p-6 pb-0">
+          {/* Header with Logo */}
+          <div className="flex items-start justify-between mb-8">
+            <img
+              src={baseLogo}
+              alt="Base Logo"
+              className="w-12 h-12 rounded-lg"
+            />
+            <div className="text-right">
+              <h3 className="font-display text-lg font-bold text-primary">
+                Base <span className="font-normal text-foreground">Southern Africa</span>
+              </h3>
+              <p className="text-sm text-primary font-medium">Yearbook Member</p>
+            </div>
           </div>
-          <div className="h-px bg-gradient-to-r from-transparent via-gold to-transparent" />
+
+          {/* Photo Circle */}
+          <div className="flex justify-center mb-6">
+            <div className="photo-ring w-40 h-40 rounded-full overflow-hidden bg-secondary">
+              {photo ? (
+                <img
+                  src={photo}
+                  alt={`${name}'s yearbook photo`}
+                  className="w-full h-full object-cover grayscale"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <span className="text-muted-foreground text-sm">Your Photo</span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Name & Wallet */}
+          <div className="text-center pb-6">
+            <h2 className="font-display text-2xl font-bold text-foreground mb-1">
+              {name || "Your Name"}
+            </h2>
+            <p className="text-base-gray font-mono text-sm">
+              {formatWalletAddress(walletAddress)}
+            </p>
+          </div>
         </div>
 
-        {/* Photo Frame */}
-        <div className="relative mb-6">
-          <div className="photo-frame rounded-sm overflow-hidden aspect-[3/4] bg-cream-dark">
-            {photo ? (
-              <img
-                src={photo}
-                alt={`${name}'s yearbook photo`}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center">
-                <span className="text-muted-foreground font-serif text-lg italic">
-                  Your Photo
-                </span>
-              </div>
-            )}
-          </div>
-          
-          {/* Corner Decorations */}
-          <div className="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-gold" />
-          <div className="absolute -top-2 -right-2 w-6 h-6 border-t-2 border-r-2 border-gold" />
-          <div className="absolute -bottom-2 -left-2 w-6 h-6 border-b-2 border-l-2 border-gold" />
-          <div className="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-gold" />
-        </div>
-
-        {/* Name Section */}
-        <div className="text-center decorative-border py-4">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold text-burgundy-dark tracking-wide">
-            {name || "Your Name"}
-          </h2>
-        </div>
-
-        {/* Decorative Footer */}
-        <div className="mt-6 text-center">
-          <div className="h-px bg-gradient-to-r from-transparent via-gold to-transparent mb-4" />
-          <p className="font-serif text-sm text-muted-foreground italic">
-            "The future belongs to those who believe in the beauty of their dreams."
-          </p>
-          <div className="flex items-center justify-center gap-2 mt-3">
-            <span className="text-gold">✦</span>
-            <span className="font-display text-xs tracking-[0.2em] uppercase text-burgundy/70">
-              Memories Forever
-            </span>
-            <span className="text-gold">✦</span>
-          </div>
+        {/* Footer Bar */}
+        <div className="footer-bar relative z-10 px-6 py-3 flex items-center justify-between">
+          <span className="font-display font-semibold text-lg">Year One</span>
+          <span className="font-display font-bold text-lg">{currentYear}</span>
         </div>
       </div>
     );
