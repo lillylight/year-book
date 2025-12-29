@@ -1,14 +1,16 @@
 import { useState, useRef } from "react";
 import { toPng } from "html-to-image";
-import { Download, Sparkles } from "lucide-react";
+import { Download, Sparkles, User, Wallet, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { YearbookCard } from "@/components/YearbookCard";
 import { PhotoUpload } from "@/components/PhotoUpload";
 import { InputField } from "@/components/InputField";
 import { toast } from "sonner";
+import baseLogo from "@/assets/base-logo.png";
 
 const Index = () => {
   const [name, setName] = useState("");
+  const [walletAddress, setWalletAddress] = useState("");
   const [photo, setPhoto] = useState<string | null>(null);
   const [showCard, setShowCard] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -32,11 +34,11 @@ const Index = () => {
     try {
       const dataUrl = await toPng(cardRef.current, {
         cacheBust: true,
-        pixelRatio: 2,
-        backgroundColor: "#fdfcfa",
+        pixelRatio: 3,
+        backgroundColor: "#ffffff",
       });
       const link = document.createElement("a");
-      link.download = `${name.replace(/\s+/g, "-").toLowerCase()}-yearbook-card.png`;
+      link.download = `${name.replace(/\s+/g, "-").toLowerCase()}-base-yearbook.png`;
       link.href = dataUrl;
       link.click();
       toast.success("Card downloaded successfully!");
@@ -52,62 +54,65 @@ const Index = () => {
 
   return (
     <main className="min-h-screen bg-background">
-      {/* Decorative Background Pattern */}
-      <div 
-        className="fixed inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23722F37' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        }}
-      />
-
-      <div className="relative container mx-auto px-4 py-12 md:py-20">
+      <div className="container mx-auto px-4 py-8 md:py-16">
         {/* Header */}
-        <header className="text-center mb-12 md:mb-16 animate-fade-up">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <span className="text-gold text-3xl">✦</span>
-            <h1 className="font-display text-4xl md:text-6xl font-bold text-burgundy-dark tracking-tight">
-              Yearbook Card
-            </h1>
-            <span className="text-gold text-3xl">✦</span>
+        <header className="text-center mb-10 md:mb-14 animate-fade-up">
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <img src={baseLogo} alt="Base Logo" className="w-14 h-14 rounded-xl shadow-card" />
           </div>
-          <div className="h-px w-48 mx-auto bg-gradient-to-r from-transparent via-gold to-transparent mb-4" />
-          <p className="font-serif text-xl text-muted-foreground max-w-lg mx-auto">
-            Create your elegant, professional yearbook card in seconds
+          <h1 className="font-display text-3xl md:text-5xl font-bold text-foreground tracking-tight mb-3">
+            Base <span className="text-primary">Yearbook</span>
+          </h1>
+          <p className="text-muted-foreground text-lg max-w-md mx-auto">
+            Create your professional Base Southern Africa yearbook member card
           </p>
         </header>
 
         {!showCard ? (
           /* Input Form */
-          <div className="max-w-md mx-auto space-y-8 animate-fade-up" style={{ animationDelay: "0.1s" }}>
-            <div className="bg-card rounded-xl p-6 md:p-8 shadow-card border border-gold/20">
+          <div className="max-w-md mx-auto animate-fade-up" style={{ animationDelay: "0.1s" }}>
+            <div className="bg-card rounded-2xl p-6 md:p-8 shadow-elevated border border-border">
               <div className="space-y-6">
                 <InputField
                   label="Your Name"
                   value={name}
                   onChange={setName}
                   placeholder="Enter your full name"
+                  icon={User}
+                />
+                <InputField
+                  label="Wallet Address"
+                  value={walletAddress}
+                  onChange={setWalletAddress}
+                  placeholder="0x... (optional)"
+                  icon={Wallet}
                 />
                 <PhotoUpload photo={photo} onPhotoChange={setPhoto} />
               </div>
 
               <Button
                 onClick={handleGenerate}
-                className="w-full mt-8 h-14 text-lg font-display bg-burgundy hover:bg-burgundy-dark text-cream shadow-elevated transition-all duration-300 hover:shadow-glow"
+                className="w-full mt-8 h-14 text-base font-display font-semibold bg-primary hover:bg-base-blue-dark text-primary-foreground shadow-blue transition-all duration-300 rounded-xl"
               >
                 <Sparkles className="w-5 h-5 mr-2" />
-                Generate My Card
+                Generate Card
               </Button>
             </div>
           </div>
         ) : (
           /* Generated Card Display */
           <div className="animate-scale-in">
-            <YearbookCard ref={cardRef} name={name} photo={photo} />
+            <YearbookCard
+              ref={cardRef}
+              name={name}
+              walletAddress={walletAddress}
+              photo={photo}
+            />
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
               <Button
                 onClick={handleDownload}
-                className="h-12 px-8 font-display bg-burgundy hover:bg-burgundy-dark text-cream shadow-card transition-all duration-300"
+                className="h-12 px-8 font-display font-semibold bg-primary hover:bg-base-blue-dark text-primary-foreground shadow-blue transition-all duration-300 rounded-xl"
               >
                 <Download className="w-5 h-5 mr-2" />
                 Download Card
@@ -115,19 +120,19 @@ const Index = () => {
               <Button
                 onClick={handleReset}
                 variant="outline"
-                className="h-12 px-8 font-display border-gold text-burgundy hover:bg-gold/10 transition-all duration-300"
+                className="h-12 px-8 font-display font-medium border-primary text-primary hover:bg-primary/10 transition-all duration-300 rounded-xl"
               >
-                Create New Card
+                <RotateCcw className="w-5 h-5 mr-2" />
+                Create New
               </Button>
             </div>
           </div>
         )}
 
         {/* Footer */}
-        <footer className="mt-16 text-center">
-          <div className="h-px w-32 mx-auto bg-gradient-to-r from-transparent via-gold/50 to-transparent mb-4" />
-          <p className="font-serif text-sm text-muted-foreground">
-            Preserve your memories with elegance
+        <footer className="mt-14 text-center">
+          <p className="text-sm text-muted-foreground">
+            Base Southern Africa • Year One • {new Date().getFullYear()}
           </p>
         </footer>
       </div>

@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Playfair Display"', 'serif'],
-        serif: ['"Cormorant Garamond"', 'serif'],
+        display: ['"Space Grotesk"', 'sans-serif'],
+        sans: ['"Inter"', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -61,14 +61,12 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-        gold: "hsl(var(--gold))",
-        "gold-light": "hsl(var(--gold-light))",
-        burgundy: "hsl(var(--burgundy))",
-        "burgundy-dark": "hsl(var(--burgundy-dark))",
-        navy: "hsl(var(--navy))",
-        cream: "hsl(var(--cream))",
-        "cream-dark": "hsl(var(--cream-dark))",
-        sepia: "hsl(var(--sepia))",
+        "base-blue": "hsl(var(--base-blue))",
+        "base-blue-dark": "hsl(var(--base-blue-dark))",
+        "base-blue-light": "hsl(var(--base-blue-light))",
+        "base-navy": "hsl(var(--base-navy))",
+        "base-gray": "hsl(var(--base-gray))",
+        "base-light": "hsl(var(--base-light))",
       },
       borderRadius: {
         lg: "var(--radius)",
